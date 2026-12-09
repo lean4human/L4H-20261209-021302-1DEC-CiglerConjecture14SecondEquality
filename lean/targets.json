@@ -24,6 +24,30 @@
           "value": "这一等式把一个余数类上的移位 Motzkin Hankel 行列式写成带符号的 Fibonacci 型多项式平方。"
         }
       },
+      "review": {
+        "boundary_cases": "The height-zero guard matches the negative-height boundary. The size-zero determinant equals one. At n=0,k>1 the anti-diagonal entries equal one and the lower path lengths give zero. At k=1 the binomial offset and size offset both vanish.",
+        "correspondence": {
+          "conclusion": "The signed size-(k+1)n+k−1 shift-two determinant equals the square of the prescribed generalized Fibonacci polynomial.",
+          "correspondence": "Splitting paths by the last step gives the nonnegative-height recurrence. Zero-based Fin indices reproduce the Hankel entries. The two Lean Fibonacci seeds follow by evaluating the paper recurrence at index one. The binomial sign, residue, and square match the second display.",
+          "definitions": "The last-step recurrence (1.1), Hankel indexing (1.4), Lucas normalization (1.16) and generalized Fibonacci recurrence (1.24) fix the four Lean definitions.",
+          "hypotheses": "Positive k, nonnegative n, and an indeterminate t in the integer polynomial ring.",
+          "reviewer": "site-review-q3xgVbUipjumzIRn_26xcPSZo8wrA7vWu7KaON4kfYE",
+          "scope": "At k≥2 the first and third equalities concern distinct residue classes 0 and k. The final clause concerns vanishing on the other classes. The second equality includes k=1, where it coincides with the first.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, §1 p. 8, Conjecture 1.4, second equality of (1.33)."
+        },
+        "dependencies": "The source definitions and Mathlib integer polynomials, natural binomial coefficients, finite matrices and determinants.",
+        "domains": "Both sides lie in ℤ[X]. Nat.choose implements the integer binomial coefficients for their nonnegative arguments and Nat indexes the sizes and path lengths.",
+        "evidence": {
+          "audit_sha256": "29003ea8035402676b725f1bcb8c062ec6a0ff363504918e8acf77f6881017f3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2eb49afd256a7ad930b8877a377ca3ce5fa5862e0037f1ff15b81d8fd5ecf18"
+        },
+        "nonvacuity": "For k=1,n=1, the right side is (X²−2)². For k=2,n=0 the determinant consists of the single entry M₂,₂=1.",
+        "preparer": "site-publication-f0b4241ff7108767968d1e3c18349c270e6352c6",
+        "reviewer": "site-review-q3xgVbUipjumzIRn_26xcPSZo8wrA7vWu7KaON4kfYE",
+        "source_sha256": "3f275ce5aa5c6b78ee352791617b9ce69642838217e23df7a777a7853b870091",
+        "target_digest": "1bf4387b99d99e1ee4eccad0e46cf811da801b30d60f5854179805c7cf954a65"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "f0b4241ff7108767968d1e3c18349c270e6352c6",
         "sha256": "3f275ce5aa5c6b78ee352791617b9ce69642838217e23df7a777a7853b870091"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bf4387b99d99e1ee4eccad0e46cf811da801b30d60f5854179805c7cf954a65"
     }
   }
