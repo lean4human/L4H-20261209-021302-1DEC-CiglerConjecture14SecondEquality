@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The length-zero sum is one at endpoint zero and zero at other endpoints. At height zero the guard supplies zero for the up-step predecessor at height −1.",
+      "clause": "weighted-motzkin-paths",
+      "conclusion": "Induction on path length identifies the recursive Lean polynomial with the source path-weight sum at every endpoint.",
+      "definitions": "The three terms sum paths by their last step. The preceding heights are k−1, k and k+1 for up, horizontal and down steps, with respective weights 1, X and 1.",
+      "dependencies": "Cigler v4 p. 1, equation (1.1) and the initial and negative-height conditions immediately following it.",
+      "hypotheses": "Paths start at (0,0) and stay at nonnegative height. Polynomial.X represents the single indeterminate t over the integers.",
+      "nonvacuity": "A length-one horizontal path contributes X at height zero. A length-one up-step contributes one at height one.",
+      "quantifiers": "Path length r and endpoint height k range over the natural numbers.",
+      "scope_and_credit": "Johann Cigler’s ordinary Motzkin model gives weight t to horizontal steps at every height.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 yields the empty determinant 1. Fin 1 has the single entry of length two.",
+      "clause": "shift-two-determinant",
+      "conclusion": "The Lean definition is the paper’s determinant d₂ at exactly shift two.",
+      "definitions": "Fin size indexes rows and columns from zero. Matrix.of assigns the moment at length 2+i+j and endpoint k to entry (i,j).",
+      "dependencies": "Cigler v4 p. 2, equation (1.4) and its empty determinant convention. Mathlib supplies Matrix.det.",
+      "hypotheses": "The determinant is taken in the commutative polynomial ring ℤ[X].",
+      "nonvacuity": "At size one and k=2 that entry is 1, from the unique path with two up-steps.",
+      "quantifiers": "The determinant definition takes natural column k and natural matrix size N.",
+      "scope_and_credit": "Cigler’s shift parameter is fixed at two throughout this equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indices zero and one use the explicit initial values.",
+      "clause": "lucas-polynomials",
+      "conclusion": "The values determine the paper’s Lucas polynomial at every natural index.",
+      "definitions": "The first two values are 2 and X, followed by L_(j+2) = X·L_(j+1)−L_j.",
+      "dependencies": "Cigler v4 p. 4, equation (1.16).",
+      "hypotheses": "Both seeds and the recurrence live in ℤ[X].",
+      "nonvacuity": "The recurrence gives L₂ = X²−2.",
+      "quantifiers": "Every nonnegative Lucas index j occurs in the recurrence.",
+      "scope_and_credit": "This is the normalization chosen by Johann Cigler.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean natural index starts at zero and the derived value at one incorporates the source seed at −1.",
+      "clause": "generalized-fibonacci-polynomials",
+      "conclusion": "Induction from n=0,1 identifies the Lean definition with the paper’s generalized Fibonacci polynomials.",
+      "definitions": "The source recurrence multiplies the previous term by L_(k+1). Substitution of F_−1=0 and F₀=1 gives F₁=L_(k+1), the second Lean seed.",
+      "dependencies": "Cigler v4 p. 6, equation (1.24). Its closed form (1.25) is a polynomial identity after cancellation.",
+      "hypotheses": "The initial values determine a sequence over ℤ[X] through addition, multiplication and subtraction.",
+      "nonvacuity": "For k=1 the first two values are 1 and X²−2. The recurrence defines polynomials at every specialization of X.",
+      "quantifiers": "The target uses F_n for every n ≥ 0 with fixed k.",
+      "scope_and_credit": "The same normalization in Cigler’s arXiv:2309.15557v1 is F_(n+1)(L_(k+1)(t)) under the convention F₀=0 and F₁=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 this agrees with the first equality at size 2n. At k=1,n=0 both sides are 1. At n=0 and k>1 the matrix of size k−1 is anti-triangular with ones on the anti-diagonal, so its sign is (−1)^choose(k−1,2).",
+      "clause": "second-equality-1-33",
+      "conclusion": "Lean states the signed identity over ℤ[t] for the entire r=k−1 residue class in the second equality of (1.33).",
+      "definitions": "The matrix size is (k+1)n+k−1. The parity exponent is choose(k+1,2) times n plus choose(k−1,2). The right side is the square of F_n.",
+      "dependencies": "The four preceding definitions and Nat.choose. Cigler (2022) v4 p. 8, Conjecture 1.4, equation (1.33).",
+      "hypotheses": "The positive-column range starts on p. 5 before (1.23). The variable t is indeterminate. The size expression has no truncated subtraction because k ≥ 1.",
+      "nonvacuity": "At k=1,n=1 the identity has size two, negative sign and the square (X²−2)². At k=2,n=0 it concerns size one, independent of the size-zero instance of the first equality.",
+      "quantifiers": "Every positive integer k and every nonnegative integer n are represented by natural k,n with 0 < k.",
+      "scope_and_credit": "Johann Cigler stated this equality in arXiv:2204.09910v2 on 3 May 2022 and in v3 and v4. The same author restated it in Conjecture 5, equation (11), of arXiv:2309.15557v1. Shane Chern and Wenle Shi prove the full residue class in arXiv:2608.27208v1, Theorem 1.3, (1.7), r=k−1, via Theorem 1.4 and §§5.3.2, 5.4.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the size is 2n and the sign is (−1)^n. At n=0 the size is k−1.",
+      "clause": "polynomial-domain-and-boundaries",
+      "conclusion": "The shared first/second residue at k=1 and the constant value at the empty determinant are included at their stated indices.",
+      "definitions": "The ambient ring is ℤ[X] and the binomial indices use natural coefficients.",
+      "dependencies": "Cigler v4 pp. 2, 5 and 8, with Mathlib determinants and natural binomial coefficients.",
+      "hypotheses": "The source’s determinant convention includes size zero and choose(0,2)=0 at k=1.",
+      "nonvacuity": "Positive k ranges beyond the overlapping k=1 column, and positive n occurs without any condition on t.",
+      "quantifiers": "The positivity guard applies only to k. All naturally indexed n including zero are included.",
+      "scope_and_credit": "At k≥2 residue k−1 is distinct from 0 and k. The vanishing clause uses indices outside these residues.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2eb49afd256a7ad930b8877a377ca3ce5fa5862e0037f1ff15b81d8fd5ecf18",
+  "repository": "lean4human/L4H-20261209-021302-1DEC-CiglerConjecture14SecondEquality",
+  "reviewer_operation": "site-review-q3xgVbUipjumzIRn_26xcPSZo8wrA7vWu7KaON4kfYE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen title and source locate the second equality of (1.33). The source defines the uniform Motzkin weights and the negative-height boundary in (1.1), zero-based Hankel indices and the empty determinant at (1.4), Lucas polynomials at (1.16), the positive column range before (1.23), and generalized Fibonacci polynomials at (1.24). The six clauses cover these definitions, the entire second equality, the constant sign offset and the boundary cases. The submitted JSON and both frozen Lean files agree byte for byte. The only edit relative to the initial publication request is one documentation comment. Chern and Shi’s later result supplies the written solution for this exact scope.",
+  "source_digest": "3f275ce5aa5c6b78ee352791617b9ce69642838217e23df7a777a7853b870091",
+  "target_id": "proposition"
+}
