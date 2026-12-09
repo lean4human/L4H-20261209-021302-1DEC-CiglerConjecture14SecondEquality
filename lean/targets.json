@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-021302-1DEC-CiglerConjecture14SecondEquality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_{r,k}(t)$ be the weight sum of Motzkin paths from $(0,0)$ to $(r,k)$ that stay at nonnegative height. Each up-step and down-step has weight $1$, and each horizontal step has weight $t$. Path weights are products of step weights. Put\n$$\nd_2^{(k)}(N,t)=\\det\\bigl(M_{2+i+j,k}(t)\\bigr)_{0\\le i,j<N}.\n$$\n\nLet $L_0(t)=2$, $L_1(t)=t$, and $L_{j+2}(t)=tL_{j+1}(t)-L_j(t)$ for $j\\ge0$. Define $F_{-1}^{(k)}(t)=0$ and $F_0^{(k)}(t)=1$, with\n$$\nF_j^{(k)}(t)=L_{k+1}(t)F_{j-1}^{(k)}(t)-F_{j-2}^{(k)}(t)\n\\qquad(j\\ge1).\n$$\nFor every integer $k\\ge1$ and $n\\ge0$, the second equality of (1.33) asserts the polynomial identity\n$$\n(-1)^{\\binom{k+1}{2}n+\\binom{k-1}{2}}\\,\nd_2^{(k)}\\bigl((k+1)n+k-1,t\\bigr)\n=\\bigl(F_n^{(k)}(t)\\bigr)^2.\n$$",
+          "title": "Cigler’s Conjecture 1.4, second equality for shift-two Motzkin Hankel determinants",
+          "value": "This equality evaluates a residue class of shifted Motzkin Hankel determinants by a signed square of a recursively defined Fibonacci-type polynomial."
+        },
+        "zh": {
+          "statement": "记 $M_{r,k}(t)$ 为从 $(0,0)$ 到 $(r,k)$ 且始终保持非负高度的 Motzkin 路径的权重和。每个上步和下步的权重为 $1$，每个水平步的权重为 $t$。路径权重为各步权重的乘积。定义\n$$\nd_2^{(k)}(N,t)=\\det\\bigl(M_{2+i+j,k}(t)\\bigr)_{0\\le i,j<N}.\n$$\n\n令 $L_0(t)=2$、$L_1(t)=t$，且对 $j\\ge0$ 令 $L_{j+2}(t)=tL_{j+1}(t)-L_j(t)$。定义 $F_{-1}^{(k)}(t)=0$、$F_0^{(k)}(t)=1$，并令\n$$\nF_j^{(k)}(t)=L_{k+1}(t)F_{j-1}^{(k)}(t)-F_{j-2}^{(k)}(t)\n\\qquad(j\\ge1).\n$$\n对所有整数 $k\\ge1$ 和 $n\\ge0$，式 (1.33) 的第二个等式断言以下多项式恒等式成立\n$$\n(-1)^{\\binom{k+1}{2}n+\\binom{k-1}{2}}\\,\nd_2^{(k)}\\bigl((k+1)n+k-1,t\\bigr)\n=\\bigl(F_n^{(k)}(t)\\bigr)^2.\n$$",
+          "title": "Cigler 猜想 1.4 第二式：移位二的 Motzkin Hankel 行列式",
+          "value": "这一等式把一个余数类上的移位 Motzkin Hankel 行列式写成带符号的 Fibonacci 型多项式平方。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "arXiv:2204.09910v4 (2022), Section 1, p. 8, Conjecture 1.4, equation (1.33), second equality.",
+        "path": "README.md",
+        "prior_credit": "Cigler poses this equality in Conjecture 1.4. Its mathematical proof follows by Desnanot–Jacobi condensation from the shift-zero and shift-one formulas of Johann Cigler and Christian Krattenthaler (Advances in Applied Mathematics 46 (2011), 144–174, Theorems 1 and 2), as recorded in Cigler’s equations (1.26) and (1.27). Apply condensation at size (k+1)n+k+1 to the shift-zero Hankel matrix. Its two opposite principal minors of size (k+1)n+k have product zero, and its two cross minors both equal the same shift-one determinant. Thus the shift-two determinant at size (k+1)n+k−1 multiplied by the signed shift-zero determinant at size (k+1)(n+1) equals the negative square of the shift-one term. The sign simplifies using binom(k+1,2)−binom(k−1,2)=2k−1.",
+        "revision": "f0b4241ff7108767968d1e3c18349c270e6352c6",
+        "sha256": "3f275ce5aa5c6b78ee352791617b9ce69642838217e23df7a777a7853b870091"
+      },
+      "state": "preparing",
+      "target_digest": "1bf4387b99d99e1ee4eccad0e46cf811da801b30d60f5854179805c7cf954a65"
+    }
+  }
 }
